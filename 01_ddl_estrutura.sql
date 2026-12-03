@@ -1,6 +1,6 @@
 CREATE DATABASE plataforma_eventos
-DEFAULT CHARACTER SET utf8
-DEFAULT COLLATE utf8_general_ci;
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
 
 USE plataforma_eventos;
 
@@ -12,7 +12,7 @@ CREATE TABLE organizador (
     email VARCHAR(120) NOT NULL UNIQUE,
     telefone VARCHAR(20),
     data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE local_evento (
     id_local INT AUTO_INCREMENT PRIMARY KEY,
@@ -24,9 +24,10 @@ CREATE TABLE local_evento (
     estado CHAR(2) NOT NULL,
     cep VARCHAR(9) NOT NULL,
     capacidade_maxima INT NOT NULL,
+
     CONSTRAINT chk_capacidade_local
         CHECK (capacidade_maxima > 0)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE evento (
     id_evento INT AUTO_INCREMENT PRIMARY KEY,
@@ -50,7 +51,7 @@ CREATE TABLE evento (
 
     CONSTRAINT chk_evento_datas
         CHECK (data_fim > data_inicio)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE lote_ingresso (
     id_lote INT AUTO_INCREMENT PRIMARY KEY,
@@ -78,7 +79,7 @@ CREATE TABLE lote_ingresso (
 
     CONSTRAINT chk_lote_periodo
         CHECK (fim_venda > inicio_venda)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE participante (
     id_participante INT AUTO_INCREMENT PRIMARY KEY,
@@ -87,7 +88,7 @@ CREATE TABLE participante (
     email VARCHAR(120) NOT NULL UNIQUE,
     telefone VARCHAR(20),
     data_cadastro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE pedido (
     id_pedido INT AUTO_INCREMENT PRIMARY KEY,
@@ -103,7 +104,7 @@ CREATE TABLE pedido (
 
     CONSTRAINT chk_pedido_valores
         CHECK (valor_total >= 0 AND taxa_servico >= 0)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE item_pedido (
     id_item INT AUTO_INCREMENT PRIMARY KEY,
@@ -125,7 +126,7 @@ CREATE TABLE item_pedido (
 
     CONSTRAINT chk_item_preco
         CHECK (preco_unitario >= 0)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE pagamento (
     id_pagamento INT AUTO_INCREMENT PRIMARY KEY,
@@ -140,7 +141,7 @@ CREATE TABLE pagamento (
 
     CONSTRAINT chk_pagamento_valor
         CHECK (valor_liquidado >= 0)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE log_alteracao_preco (
     id_log INT AUTO_INCREMENT PRIMARY KEY,
@@ -153,19 +154,19 @@ CREATE TABLE log_alteracao_preco (
     CONSTRAINT fk_log_lote
         FOREIGN KEY (id_lote)
         REFERENCES lote_ingresso(id_lote)
-)DEFAULT CHARSET=utf8;
+) DEFAULT CHARSET=utf8mb4;
 
 CREATE INDEX idx_evento_data_status
-ON evento(data_inicio, status);
+    ON evento(data_inicio, status);
 
-CREATE INDEX idx_pedido_participante
-ON pedido(id_participante);
+CREATE INDEX idx_lote_evento_periodo
+    ON lote_ingresso(id_evento, inicio_venda, fim_venda);
 
-CREATE INDEX idx_item_lote
-ON item_pedido(id_lote);
+CREATE INDEX idx_pedido_participante_status
+    ON pedido(id_participante, status);
 
-CREATE INDEX idx_lote_evento
-ON lote_ingresso(id_evento);
+CREATE INDEX idx_item_lote_pedido
+    ON item_pedido(id_lote, id_pedido);
 
-
+SHOW TABLES;
  
