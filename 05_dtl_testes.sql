@@ -245,7 +245,7 @@ SELECT id_evento, titulo, fn_lotacao_percentual_evento(id_evento) AS lotacao_per
 FROM evento
 ORDER BY id_evento;
 
--- Conferindo 0 estoque x vendas dos lotes de pedidos ativos --
+-- Conferindo o estoque x vendas dos lotes de pedidos ativos --
 
 SELECT
     l.id_lote,
