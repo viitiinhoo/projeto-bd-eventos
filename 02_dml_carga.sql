@@ -201,6 +201,6 @@ WHERE id_item = 1;
 DELETE FROM evento
 WHERE id_evento = 1;
 
--- DELETE 2: o participante 12 pode ser excluído sem violar nenhuma FK porque não possui pedidos --
+-- DELETE 2: o participante 10 pode ser excluído sem violar nenhuma FK porque não possui pedidos --
 DELETE FROM participante
-WHERE id_participante = 12;
+WHERE id_participante = 10;
